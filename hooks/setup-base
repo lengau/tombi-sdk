@@ -1,5 +1,9 @@
 #!/bin/bash
+set -euo pipefail
 
 cat <<EOF > /etc/profile.d/tombi.sh
 export PATH="$SDK/bin:\$PATH"
 EOF
+
+mkdir -p /usr/share/bash-completion/completions
+"$SDK/bin/tombi" completion bash > /usr/share/bash-completion/completions/tombi
