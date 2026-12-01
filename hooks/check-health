@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if ! sudo -u workshop --login bash -c "command -v tombi >/dev/null && tombi --version >/dev/null"; then
+  workshopctl set-health error "tombi not available on PATH"
+  exit 0
+fi
+
+workshopctl set-health okay
