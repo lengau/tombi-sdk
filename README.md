@@ -17,7 +17,7 @@ name: dev
 base: ubuntu@24.04
 sdks:
   - name: tombi
-    channel: 1.11/stable
+    channel: latest/stable
 ```
 
 This demonstrates a basic setup where `tombi` is available for running
