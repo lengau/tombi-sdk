@@ -9,9 +9,23 @@
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^VERSION$/"],
+      "managerFilePatterns": [
+        "/^VERSION$/"
+      ],
       "matchStrings": [
         "(?<currentValue>[0-9.]+)"
+      ],
+      "depNameTemplate": "tombi-toml/tombi",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^sdkcraft\\.yaml$/"
+      ],
+      "matchStrings": [
+        "version:\\s*\"(?<currentValue>[0-9.]+)\""
       ],
       "depNameTemplate": "tombi-toml/tombi",
       "datasourceTemplate": "github-releases",
@@ -20,7 +34,9 @@
   ],
   "packageRules": [
     {
-      "matchPackageNames": ["tombi-toml/tombi"],
+      "matchPackageNames": [
+        "tombi-toml/tombi"
+      ],
       "allowedVersions": "/^1\\./"
     }
   ]
